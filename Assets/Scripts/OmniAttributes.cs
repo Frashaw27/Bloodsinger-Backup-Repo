@@ -12,6 +12,14 @@ public class OmniAttributes : MonoBehaviour
     public float jumpMod = 1f;
     public float dmgResistMod = 1f;
     public float dmgDealMod = 1f;
+
+    public float baseSpeedMod;
+    public float baseJumpMod;
+    public float baseDmgResistMod;
+    public float baseDmgDealMod;
+    public float baseHpRegen;
+
+    public StatesManager state;
     
     //Update Effects
     public float hpRegen = 0f;
@@ -19,13 +27,30 @@ public class OmniAttributes : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        state = GetComponent<StatesManager>();
+        baseSpeedMod = speedMod;
+        baseJumpMod = jumpMod;
+        baseDmgResistMod = dmgResistMod;
+        baseDmgDealMod = dmgDealMod;
+        baseHpRegen = hpRegen;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (state != null) updateMod();
+    }
+
+    public void updateMod(){
+        speedMod = baseSpeedMod * state.speedMod;
+        jumpMod = baseJumpMod * state.jumpMod;
+        dmgResistMod = baseDmgResistMod * state.dmgResistMod;
+        dmgDealMod = baseDmgDealMod * state.dmgDealMod;
+        hpRegen = baseHpRegen + state.hpRegen;
+    }
+
+    public void addState(StateBase add){
+        state.addState(add);
     }
 
     void FixedUpdate(){

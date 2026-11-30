@@ -1,21 +1,12 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PlayerAttributes : OmniAttributes
 {
     public float bloodAmount = 100f;
     public float bloodMax = 100f;
     public bool defyGravity = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public List<ItemBase> itemList;
 
     public override void gainHp(float heal){
         base.gainHp(heal);

@@ -4,18 +4,6 @@ public class EnemyBehavior : OmniAttributes
 {
     public GameObject splatter;
     public AudioClip hitSound;
-    //public GameObject particle;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        //particle = gameObject.GetComponent<>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public virtual void collisionLogic(Collision collision){
         //Take damage when contacting the sword
