@@ -4909,6 +4909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BloodParticleBehavior
   killFrames: 60
+  splatterSound: {fileID: 8300000, guid: 6fdf26251de4fde48b42a564359af917, type: 3}
 --- !u!135 &764585655927924477
 SphereCollider:
   m_ObjectHideFlags: 0

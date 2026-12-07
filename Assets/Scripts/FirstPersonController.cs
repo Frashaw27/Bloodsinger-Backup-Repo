@@ -43,6 +43,7 @@ namespace StarterAssets
 		public bool noMove = false;
 		public PlayerInput pi;
 		public Vector3 inputDirection;
+		public AudioClip landSound;
 
 
 		public bool Grounded = true;
@@ -173,6 +174,7 @@ namespace StarterAssets
 					isDashing = false;
 					pi.actions.FindAction("Move").Enable();
 				} else {
+					transform.position += new Vector3(0f, 0f, randoSpeed);
 					//return;
 				}
 			}
@@ -270,19 +272,24 @@ namespace StarterAssets
 				_verticalVelocity += Gravity * Time.deltaTime;
 			}
 		}
+		
+		public float dashSpeed;
+		public int dashLength;
 
 		public void OnDash(){
 			//Debug.Log("dash");
 			if (isDashing) return;
 			playerMovement.y = 0f;
-			dash(playerMovement, 30, 60);
+			dash(playerMovement, dashSpeed, dashLength);
 			pi.actions.FindAction("Move").Disable();
 		}
 
+		float randoSpeed = 1f;
+
 		public void dash(Vector3 angle, float speed, int frames){
 			playerMovement = angle * speed * Time.deltaTime;
-			transform.Translate(playerMovement);
 			isDashing = true;
+			randoSpeed = 1f * speed;
 			dashFrames = frames;
 		}
 

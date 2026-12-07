@@ -15,6 +15,7 @@ public class ShootingBehavior : MonoBehaviour
     public GameObject projectileSpawner;
     //public virtual void chooseFunction;
     public UnityEvent altFireEvent;
+    public AudioClip damageSound;
 
 
     void Start(){
@@ -48,6 +49,7 @@ public class ShootingBehavior : MonoBehaviour
     }
 
     public void startCharge(){
+        if (!player.GetComponent<StarterAssets.FirstPersonController>().Grounded) return;
         weaponAnim.SetTrigger("Charging");
     }
 
@@ -60,9 +62,10 @@ public class ShootingBehavior : MonoBehaviour
     }
 
     public void forwardCharge(float chargeSpeed){
+        if (!player.GetComponent<StarterAssets.FirstPersonController>().Grounded) return;
         //FirstPersonController move = player.GetComponent<FirstPersonController>();
         //Debug.Log(transform.parent.transform.forward);
-        player.GetComponent<StarterAssets.FirstPersonController>().dash(transform.parent.transform.forward, chargeSpeed, 60);
+        player.GetComponent<StarterAssets.FirstPersonController>().dash(transform.parent.transform.forward, chargeSpeed, 20);
     }
 
     void Update()
@@ -70,15 +73,25 @@ public class ShootingBehavior : MonoBehaviour
         //Debug.Log(transform.parent.transform.forward);
     }
 
+    //When called, it spawns a projectile that will be "thrown" at where the current center of the camera is.
     public void projectileThrow(GameObject projectile){
+        //Gets the current direction the camera is pointing at.
         Vector3 forward = transform.parent.transform.forward;
+        //Gets the direction between the spawner of the projectile and the player, and finds the difference between them.
         Vector2 direction = projectileSpawner.transform.position - player.transform.position; 
+        //Converts the angle using a calculus equation.
         float aimAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        //Transfers the values into the same angle, but the values are made into between 0 and 1, for ease of use with other
+        //parts of the function.
         Quaternion normal = transform.parent.transform.rotation.normalized;
+        //Changes the direction of the object to be thrown correctly in terms of where the camera is.
         normal *= Quaternion.Euler(new Vector3(90f, 0f, 0f));
+        //Makes the projectile.
         GameObject thrown = Instantiate(projectile, projectileSpawner.transform.position, normal);
+        //Takes the made object and throws it towards whatever the camera it was spawned.
         Rigidbody rb = thrown.GetComponent<Rigidbody>();
         rb.AddForce(transform.parent.transform.forward * thrown.GetComponent<ProjectileBehavior>().projectileSpeed);
+        //Turns on the collider here as to not instantly trigger collsion with the player.
         thrown.GetComponent<Collider>().enabled = true;
     }
 
@@ -113,8 +126,13 @@ public class ShootingBehavior : MonoBehaviour
         //Take damage when contacting the sword
         if (collision.gameObject.CompareTag("Enemy")){
             DamageManager.Instance.dealDamage(gameObject, collision.gameObject);
+            playSe(damageSound);
             Instantiate(splatter, new Vector3 (collision.transform.position.x, collision.transform.position.y, collision.transform.position.z), Quaternion.identity);
         }
+    }
+
+    public void playSe(AudioClip se){
+        AudioManager.Instance.PlaySoundEffect(se, 1f);
     }
 
 }

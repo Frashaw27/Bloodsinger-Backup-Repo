@@ -21,6 +21,7 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        /*
         //If the master volume exists, set it to the saved value and set it to 0.7f if not
         if (PlayerPrefs.GetFloat("volume") == null)
         {
@@ -30,6 +31,7 @@ public class AudioManager : MonoBehaviour
         } else {
             masterVolume = PlayerPrefs.GetFloat("volume");
         }
+        */
     }
     
     void Start()

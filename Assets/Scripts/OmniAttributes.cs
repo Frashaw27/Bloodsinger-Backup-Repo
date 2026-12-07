@@ -36,7 +36,7 @@ public class OmniAttributes : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    public virtual void Update()
     {
         if (state != null) updateMod();
     }

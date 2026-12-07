@@ -4,6 +4,12 @@ public class EnemyBehavior : OmniAttributes
 {
     public GameObject splatter;
     public AudioClip hitSound;
+    public GameObject target;
+    public float speed;
+
+    void FixedUpdate(){
+        if (target != null) transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * speedMod);
+    }
 
     public virtual void collisionLogic(Collision collision){
         //Take damage when contacting the sword

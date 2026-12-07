@@ -7,6 +7,7 @@ public class PlayerAttributes : OmniAttributes
     public float bloodMax = 100f;
     public bool defyGravity = false;
     public List<ItemBase> itemList;
+    public AudioClip hitSound;
 
     public override void gainHp(float heal){
         base.gainHp(heal);
@@ -20,7 +21,8 @@ public class PlayerAttributes : OmniAttributes
     public virtual void collisionLogic(Collision collision){
         //Take damage when contacting the sword
         if (collision.gameObject.CompareTag("Enemy")){
-            Debug.Log("hit");
+            //Debug.Log("hit");
+            AudioManager.Instance.PlaySoundEffect(hitSound, 1f);
             gainHp(-1);
         }
     }

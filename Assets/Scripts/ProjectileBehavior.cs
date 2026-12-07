@@ -1,22 +1,27 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+//A script based around the behavior of a spawned projectile.
 public class ProjectileBehavior : AutoDestroy
 {
     public float projectileSpeed;
-    public StateBase state;
+
     public UnityEvent enemyCollisionEvent;
     public UnityEvent playerCollisionEvent;
     public UnityEvent enviromentCollisionEvent;
+
     public GameObject collieded;
+
+    //If the projectile hits something, run the collision logic.
     public void OnTriggerEnter(Collider other){
         collisionLogic(other);
-    }//collision.gameObject.GetComponent<EnemyBehavior>().addState(state);
-            //Debug.Log("target");
+    }
 
+    //
     public virtual void collisionLogic(Collider collision){
+        //Sets the gameobject to what the projectile hit so that this information can be accessed from different functions.
         collieded = collision.gameObject;
-        //Take damage when contacting the sword
+        //Invokes different events based on what the projectile hits.
         if (collieded.CompareTag("Player")){
             playerCollisionEvent?.Invoke(); 
         } else if (collieded.CompareTag("Enemy")){
@@ -26,14 +31,17 @@ public class ProjectileBehavior : AutoDestroy
         }
     }
 
+    //Deals Damage to what the projectile collides with.
     public void damage(){
         DamageManager.Instance.dealDamage(gameObject, collieded);
     }
 
+    //Adds a State to the thing that the projectile hit.
     public void addState(StateBase state){
         collieded.GetComponent<OmniAttributes>().addState(state);
     }
 
+    //Makes the projectile remove itself from the game.
     public void destroySelf(){
         Destroy(gameObject);
     }

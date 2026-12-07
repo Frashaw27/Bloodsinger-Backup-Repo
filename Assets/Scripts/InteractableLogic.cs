@@ -6,6 +6,8 @@ public class InteractableLogic : MonoBehaviour
     public Animator objectAnim;
     public UnityEvent interactionEvent;
     public GameObject player;
+    public AudioClip unlockSound;
+    public AudioClip lockedSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,8 +25,10 @@ public class InteractableLogic : MonoBehaviour
 
     public void lockedObject(ItemBase key){
         if (player.transform.GetChild(1).GetComponent<PlayerAttributes>().itemList.Contains(key)){
+            playSe(unlockSound);
             interactAnimation();
         } else {
+            playSe(lockedSound);
             Debug.Log("fucks");
         } 
     }
@@ -43,5 +47,9 @@ public class InteractableLogic : MonoBehaviour
 
     public void destroySelf(){
         Destroy(gameObject);
+    }
+
+    public void playSe(AudioClip se){
+        AudioManager.Instance.PlaySoundEffect(se, 1f);
     }
 }
