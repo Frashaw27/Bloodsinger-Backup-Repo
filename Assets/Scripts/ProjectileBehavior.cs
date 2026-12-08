@@ -17,7 +17,7 @@ public class ProjectileBehavior : AutoDestroy
         collisionLogic(other);
     }
 
-    //
+    //Based on what the projectile hits, trigger that logic.
     public virtual void collisionLogic(Collider collision){
         //Sets the gameobject to what the projectile hit so that this information can be accessed from different functions.
         collieded = collision.gameObject;

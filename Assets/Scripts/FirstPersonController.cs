@@ -1,9 +1,9 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
+//This is a script that came with an Asset Pack made by Unity themselves to make a first person player controller. Anything not commented was made by Unity and not me.
 namespace StarterAssets
 {
 	[RequireComponent(typeof(CharacterController))]
@@ -37,6 +37,7 @@ namespace StarterAssets
 		[Header("Player Grounded")]
 		[Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
 
+		//The below are the variables I established.
 		public Vector3 playerMovement;
 		public bool isDashing = false;
 		public int dashFrames = 0;
@@ -100,11 +101,11 @@ namespace StarterAssets
 
 		private void Awake()
 		{
-			// get a reference to our main camera
 			if (_mainCamera == null)
 			{
 				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
 			}
+			//Gets the player input so that movement can disabled/enabled when needed, like with dashing.
 			pi = GetComponent<PlayerInput>();
 		}
 
@@ -139,6 +140,7 @@ namespace StarterAssets
 		{
 			// set sphere position, with offset
 			Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
+			//Added a dash check so that the player can maintain a mid-air dash.
 			if (!isDashing){
 				Grounded = Physics.CheckSphere(spherePosition, GroundedRadius, GroundLayers, QueryTriggerInteraction.Ignore);
 			}
@@ -168,6 +170,7 @@ namespace StarterAssets
 
 		private void Move()
 		{
+			//While dashing, remove a dashFrame. if it hits 0, enable movement and turn off isDashing. If it isn't 0, continue moving along the dash path.
 			if (dashFrames > 0){
 				dashFrames--;
 				if (dashFrames == 0){
@@ -175,7 +178,6 @@ namespace StarterAssets
 					pi.actions.FindAction("Move").Enable();
 				} else {
 					transform.position += new Vector3(0f, 0f, randoSpeed);
-					//return;
 				}
 			}
 			// set target speed based on move speed, sprint speed and if sprint is pressed
@@ -208,6 +210,8 @@ namespace StarterAssets
 				_speed = targetSpeed;
 			}
 
+			//Keeps the movement prior to dashing to maintain consistancy while dashing. The Y is set to 0f so that it doesn't increase/decrease 
+			//altitude mid-air.
 			// normalise input direction
 			if (!isDashing) inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
 
@@ -220,6 +224,7 @@ namespace StarterAssets
 			}
 
 			float verticalMovement = (!isDashing) ? _verticalVelocity : 0f;
+			//If the player isn't dashing, update how the player is moving.
 			if (!isDashing){
 				playerMovement = inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, verticalMovement, 0.0f) * Time.deltaTime;
 			}
@@ -273,11 +278,12 @@ namespace StarterAssets
 			}
 		}
 		
+		//Variables to exist to finetune the values for the basic dash actions.
 		public float dashSpeed;
 		public int dashLength;
 
+		//A movement that triggers when using the dash input.
 		public void OnDash(){
-			//Debug.Log("dash");
 			if (isDashing) return;
 			playerMovement.y = 0f;
 			dash(playerMovement, dashSpeed, dashLength);
@@ -286,6 +292,7 @@ namespace StarterAssets
 
 		float randoSpeed = 1f;
 
+		//A function to faciliate the action of dashing into a direction. It requires an angle, speed, and duration.
 		public void dash(Vector3 angle, float speed, int frames){
 			playerMovement = angle * speed * Time.deltaTime;
 			isDashing = true;

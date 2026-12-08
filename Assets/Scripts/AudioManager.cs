@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//This is a script I got from a previous class and have been using ever since.
+//This is a script that focuses around streamlining all audio based effects through this.
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
@@ -22,7 +22,7 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         /*
-        //If the master volume exists, set it to the saved value and set it to 0.7f if not
+        //This is a setting that is meant to change the volume based on the player's chosen idea, but it was removed due to not being able to set that value in game.
         if (PlayerPrefs.GetFloat("volume") == null)
         {
             PlayerPrefs.SetFloat("volume", 0.7f);
@@ -34,13 +34,14 @@ public class AudioManager : MonoBehaviour
         */
     }
     
+    //Sets the volume and starts playing the background music.
     void Start()
     {
         AudioListener.volume = masterVolume;
         PlayMusic(backgroundMusic);
     }
 
-    //Since the master volume is updated outside of this script, it checks to see if it has changed and sets it to that
+    //Since the master volume can be updated outside of this script, it checks to see if it has changed and sets it to that
     void Update()
     {
        AudioListener.volume = masterVolume; 
@@ -48,6 +49,7 @@ public class AudioManager : MonoBehaviour
        PlayerPrefs.Save();
     }
     
+    //Plays the music that is selected, makes sure that the music is looping.
     public void PlayMusic(AudioClip clip)
     {
         musicSource.clip = clip;
@@ -55,6 +57,8 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
     
+
+    //Plays a sound effect based on the current audio settings.
     public void PlaySoundEffect(AudioClip clip, float volume){
         if (volume == null) volume = 1f;
         float trueVolume = masterVolume * volume;

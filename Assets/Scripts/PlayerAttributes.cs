@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+//A script that holds the attributes and behaviors that the player would interact with.
 public class PlayerAttributes : OmniAttributes
 {
     public float bloodAmount = 100f;
@@ -9,28 +10,21 @@ public class PlayerAttributes : OmniAttributes
     public List<ItemBase> itemList;
     public AudioClip hitSound;
 
-    public override void gainHp(float heal){
-        base.gainHp(heal);
-        //Debug.Log("healed");
-    }
-
-     public void OnCollisionEnter(Collision collision){
+    //Specifically for the player's collision logic as it is a bit different due to not having a rigidbody and instead a character controller.
+    public void OnCollisionEnter(Collision collision){
         collisionLogic(collision);
     }
 
+    //When hitting an enemy, take damage.
     public virtual void collisionLogic(Collision collision){
-        //Take damage when contacting the sword
         if (collision.gameObject.CompareTag("Enemy")){
-            //Debug.Log("hit");
             AudioManager.Instance.PlaySoundEffect(hitSound, 1f);
             gainHp(-1);
         }
     }
 
-    public void OnParticleTrigger(){
-        Debug.Log("hh");
-    }
-
+    //An override that would send the player to the death screen. Right now, it just gives a Debug message to show that the player is dying, even if it's
+    //not beign shown in game.
     public override void die(){
         Debug.Log("you died");
     }
